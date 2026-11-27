@@ -109,11 +109,35 @@ def read_battery():
     base = "/sys/class/power_supply"
     try:
         for name in os.listdir(base):
-            if name.startswith("BAT"):
-                with open(os.path.join(base, name, "capacity")) as fh:
+            path = os.path.join(base, name, "capacity")
+            if os.path.isfile(path):
+                with open(path) as fh:
                     return int(fh.read().strip())
     except OSError:
         pass
+    try:
+        import json
+        import subprocess
+        out = subprocess.run(
+            ["termux-battery-status"], capture_output=True, text=True, timeout=5
+        ).stdout
+        return int(json.loads(out).get("percentage"))
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    return None
+
+
+def _load_from_uptime():
+    import subprocess
+    for cmd in ("/system/bin/uptime", "uptime"):
+        try:
+            out = subprocess.run(
+                [cmd], capture_output=True, text=True, timeout=5
+            ).stdout
+            if "load average:" in out:
+                return float(out.split("load average:", 1)[1].split(",")[0].strip())
+        except (OSError, ValueError, IndexError, subprocess.SubprocessError):
+            continue
     return None
 
 
@@ -121,7 +145,13 @@ def get_load():
     try:
         return os.getloadavg()[0]
     except (OSError, AttributeError):
-        return None
+        pass
+    try:
+        with open("/proc/loadavg") as fh:
+            return float(fh.read().split()[0])
+    except (OSError, ValueError, IndexError):
+        pass
+    return _load_from_uptime()
 
 
 def pick_mood(now):

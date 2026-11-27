@@ -22,7 +22,7 @@ python3 tuxmorph.py --once     # print once and exit
 python3 tuxmorph.py --no-color # no ANSI colors
 ```
 
-Works on Termux and Linux — reads `/proc/meminfo`, `/proc/loadavg`, `/sys/class/power_supply`, and the clock.
+Works on Termux and Linux — reads `/proc/meminfo`, load from `os.getloadavg()` / `/proc/loadavg` / `/system/bin/uptime`, and battery from `/sys/class/power_supply` or `termux-battery-status` (Termux:API). On Android, load/battery need `termux-api` (`pkg install termux-api`) since `/proc/loadavg` and `/sys` are SELinux-blocked.
 
 ## License
 
