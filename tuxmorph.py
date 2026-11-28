@@ -121,7 +121,10 @@ def read_battery():
         out = subprocess.run(
             ["termux-battery-status"], capture_output=True, text=True, timeout=5
         ).stdout
-        return int(json.loads(out).get("percentage"))
+        pct = json.loads(out).get("percentage")
+        if pct is None:
+            return None
+        return int(pct)
     except (OSError, ValueError, subprocess.SubprocessError):
         pass
     return None
