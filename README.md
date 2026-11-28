@@ -4,6 +4,8 @@ A living ASCII Tux in your terminal whose mood reacts to your system. Cross-plat
 
 **→ Live gallery: https://mark44928.github.io/TuxMorph/**
 
+<img src="docs/screenshot-cli.png" width="520" alt="TuxMorph CLI screenshot">
+
 ## Moods
 
 | Mood | Trigger |
