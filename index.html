@@ -3,104 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TuxMorph — a living ASCII Tux that reacts to your system</title>
-<meta name="description" content="A living ASCII Tux in your terminal whose mood reacts to load, RAM, battery, time of day, and Linus Torvalds' birthday. Termux + Linux, zero dependencies.">
+<title>TuxMorph</title>
+<meta name="description" content="A living ASCII Tux whose mood reacts to load, RAM, battery, time, and Linus Torvalds' birthday. Zero deps.">
 <meta name="author" content="Mark44928">
-<meta name="theme-color" content="#a7f3d0">
+<meta name="theme-color" content="#0C1F17">
 <link rel="canonical" href="https://mark44928.github.io/TuxMorph/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta property="og:type" content="website">
-<meta property="og:title" content="TuxMorph — a living ASCII Tux">
-<meta property="og:description" content="A living ASCII Tux whose mood reacts to your system. Termux + Linux, zero deps.">
-<meta property="og:url" content="https://mark44928.github.io/TuxMorph/">
-<meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg">
-<meta name="twitter:card" content="summary_large_image">
 <style>
-  :root { --bg:#0C1F17; --panel:#0E1B2E; --line:#1b3a2a; --ink:#C9E4CE; --green:#7BD88F; --mint:#63C9A8; --dim:#558b2f; --amber:#F2C14E; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", monospace;
-    background: var(--bg);
-    color: var(--ink); min-height: 100vh; line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--green); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
-
-  /* asymmetric split: tux left, moods right */
-  .hero { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding: clamp(2.5rem, 6vw, 4rem) 0 2rem; }
-  .kicker { display: inline-flex; align-items: center; gap: .5rem; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--mint); border: 1px solid var(--line); padding: .35rem .7rem; border-radius: 999px; margin-bottom: 1.2rem; }
-  .kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
-  h1 { font-size: clamp(2.4rem, 7vw, 3.8rem); letter-spacing: -0.02em; line-height: .95; font-weight: 700; }
-  .lede { margin-top: 1.1rem; color: #9fc4ad; max-width: 44ch; font-size: 1.05rem; }
-  .cta { display: flex; gap: .7rem; margin-top: 1.6rem; flex-wrap: wrap; }
-  .btn { padding: .8rem 1.3rem; border-radius: .6rem; font-weight: 600; font-size: .92rem; border: 1px solid var(--line); transition: transform .15s, box-shadow .15s; }
-  .btn-primary { background: var(--green); color: #06130c; border-color: var(--green); }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(123,216,143,.5); text-decoration: none; }
-  .btn-ghost { color: var(--ink); }
-  .btn-ghost:hover { border-color: var(--green); text-decoration: none; }
-
-  /* big tux */
-  .tux-stage { display: grid; place-items: center; }
-  .tux-stage pre { color: var(--green); font-size: clamp(.85rem, 2.4vw, 1.15rem); line-height: 1.1; background: #08130d; border: 1px solid var(--line); border-radius: .9rem; padding: 1.4rem 1.6rem; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
-
-  /* mood gallery */
-  .moods { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; }
-  .mood { background: var(--panel); padding: 1rem; transition: background .15s; }
-  .mood:hover { background: #10233a; }
-  .mood pre { color: var(--green); font-size: .78rem; line-height: 1.1; }
-  .mood span { display: block; color: var(--mint); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; margin-top: .5rem; }
-
-  pre.install { background: #08130d; border: 1px solid var(--line); border-left: 3px solid var(--green); border-radius: .6rem; padding: 1rem 1.2rem; overflow-x: auto; font-size: .84rem; line-height: 1.6; margin: 1.6rem 0; }
-  pre.install b { color: var(--green); }
-  footer { margin: 2.5rem 0 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--dim); font-size: .78rem; }
-  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .tux-stage { order: -1; } }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-.hero > *:nth-child(2){display:none}
+  body { font-family: ui-monospace, monospace; max-width: 640px; margin: 0 auto; padding: 2rem 1rem; background: #0C1F17; color: #C9E4CE; line-height: 1.6; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1rem; margin-top: 1.5rem; }
+  p, li { color: #9fc4ad; }
+  a { color: #7BD88F; }
+  pre { background: #08130d; padding: 0.8rem; overflow-x: auto; font-size: 0.85rem; }
+  hr { border: 0; border-top: 1px solid #1b3a2a; margin: 1.5rem 0; }
+  footer { color: #558b2f; font-size: 0.8rem; margin-top: 2rem; }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header class="hero">
-    <div>
-      <span class="kicker">zero dependencies · termux + linux</span>
-      <h1>TuxMorph</h1>
-      <p class="lede">A living ASCII Tux in your terminal. Its mood reacts to your system — load, RAM, battery, time of day, and Linus Torvalds' birthday.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/Mark44928/TuxMorph">Source →</a>
-      </div>
-    </div>
-    <div class="tux-stage" aria-hidden="true">
-      <pre>  .--.
- |o_o |
- |:_/ |
-//   \ \
-(|     | )
-/'\_   _/`\
-\___)=(___/</pre>
-    </div>
-  </header>
+<h1>TuxMorph</h1>
+<p>A living ASCII Tux whose mood reacts to load, RAM, battery, time, and Linus Torvalds' birthday. Zero deps.</p>
 
-  <div class="moods">
-    <div class="mood"><pre>  .--.
- |o_o |</pre><span>happy</span></div>
-    <div class="mood"><pre>  .--.
- |-_ -|</pre><span>sleepy · night</span></div>
-    <div class="mood"><pre>  .--.
- |x_x|</pre><span>stressed · load</span></div>
-    <div class="mood"><pre>  .--.
- |★_★|</pre><span>party · dec 28</span></div>
-    <div class="mood"><pre>  .--.
- |o_o |</pre><span>worried · battery</span></div>
-  </div>
+<p><a href="https://github.com/Mark44928/TuxMorph">Source</a></p>
 
-  <pre class="install"><b>Run it (Termux + Linux, zero deps):</b>
-python3 tuxmorph.py            <span style="color:#558b2f"># live, updates every 2s</span>
-python3 tuxmorph.py --once     <span style="color:#558b2f"># print once and exit</span></pre>
+<hr>
 
-  <footer>Tux SVG: Larry Ewing &amp; The GIMP, via Wikimedia Commons · MIT</footer>
-</div>
+<h2>Quick start</h2>
+<pre>python3 tuxmorph.py</pre>
+
+<footer>MIT · Termux + Linux</footer>
+
 </body>
 </html>
