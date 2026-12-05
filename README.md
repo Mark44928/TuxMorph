@@ -1,5 +1,7 @@
 # TuxMorph
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **A living ASCII Tux in your terminal whose mood reacts to load, RAM, battery, time of day, and Linus Torvalds' birthday.**
 
 Zero dependencies. Python standard library only. Works on Termux and Linux.
