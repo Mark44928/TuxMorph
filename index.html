@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TuxMorph</title>
+<title>TuxMorph — a living ASCII Tux</title>
 <meta name="description" content="A living ASCII Tux whose mood reacts to load, RAM, battery, time, and Linus Torvalds' birthday. Zero deps.">
 <meta name="author" content="Mark44928">
-<meta name="theme-color" content="#0C1F17">
+<meta name="theme-color" content="#b45309">
 <link rel="canonical" href="https://mark44928.github.io/TuxMorph/">
 <style>
 :root{--bg:#f4f1ea;--card:#fffdf9;--fg:#1d1b16;--muted:#6b6558;--accent:#b45309;--line:#e7e1d5}
@@ -27,7 +27,11 @@ footer{color:var(--muted);font-size:.85rem;margin-top:3rem}
 img{max-width:100%}
 .badges{margin:.5rem 0 1rem}
 .badges img{vertical-align:middle}
-@media(max-width:600px){body{margin:0;border-radius:0;padding:1.5rem}}
+.tux{float:right;margin:0 0 1rem 1.5rem;background:#1d1b16;color:#e7e1d5;border-radius:8px;padding:1rem 1.25rem;font-size:.85rem;line-height:1.25}
+table{border-collapse:collapse;margin:.5rem 0}
+th,td{text-align:left;padding:.35rem .8rem;border-bottom:1px solid var(--line);font-size:.92rem}
+th{color:var(--fg);font-weight:600}
+@media(max-width:600px){body{margin:0;border-radius:0;padding:1.5rem}.tux{float:none;margin:0 0 1rem}}
 </style>
 </head>
 <body>
@@ -36,14 +40,39 @@ img{max-width:100%}
 <div class="badges">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
 </div>
-<p>A living ASCII Tux whose mood reacts to load, RAM, battery, time, and Linus Torvalds' birthday. Zero deps.</p>
 
-<p><a href="https://github.com/Mark44928/TuxMorph">Source</a></p>
+<pre class="tux">
+   .--.
+  |o_o |
+  |:_/ |
+ //   \ \
+(|     | )
+/'\_   _/`\
+\___)=(___/</pre>
+
+<p>A living ASCII Tux in your terminal whose mood reacts to your machine (load, RAM, battery, time of day, and Linus Torvalds' birthday). Zero dependencies, Python standard library only. Works on Termux and Linux.</p>
+
+<p><a href="https://github.com/Mark44928/TuxMorph">Source</a> · <a href="https://mark44928.github.io/TuxMorph/docs/screenshot-cli.png">Screenshot</a></p>
 
 <hr>
 
 <h2>Quick start</h2>
-<pre>python3 tuxmorph.py</pre>
+<pre>python3 tuxmorph.py            # live, updates every 2s
+python3 tuxmorph.py --once     # print once and exit
+python3 tuxmorph.py --no-color # no ANSI colors</pre>
+
+<h2>Moods</h2>
+<table>
+  <tr><th>Mood</th><th>Trigger</th></tr>
+  <tr><td>🎉 party</td><td>Linus Torvalds' birthday (Dec 28)</td></tr>
+  <tr><td>😴 sleepy</td><td>night time (22:00–06:00)</td></tr>
+  <tr><td>😟 worried</td><td>battery ≤ 15%</td></tr>
+  <tr><td>😰 stressed</td><td>load average &gt; 4.0</td></tr>
+  <tr><td>😊 happy</td><td>everything's fine</td></tr>
+</table>
+
+<h2>Why</h2>
+<p>It's a tiny bit of life for an otherwise static prompt: a Tux that notices when your phone is dying or your build is melting the CPU, and pulls a face about it. No daemons, no config, no network.</p>
 
 <footer>MIT · Termux + Linux</footer>
 
