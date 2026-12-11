@@ -21,8 +21,6 @@ Zero dependencies. Python standard library only. Works on Termux and Linux.
 
 ## Screenshots
 
-![TuxMorph site (live)](docs/screenshot-web.png)
-
 ![TuxMorph CLI](docs/screenshot-term.png)
 
 ## Quick start
