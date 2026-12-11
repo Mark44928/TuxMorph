@@ -17,6 +17,14 @@ Zero dependencies. Python standard library only. Works on Termux and Linux.
 
 <img src="docs/screenshot-cli.png" width="520" alt="TuxMorph CLI screenshot">
 
+<!-- screenshots -->
+
+## Screenshots
+
+![TuxMorph site (live)](docs/screenshot-web.png)
+
+![TuxMorph CLI](docs/screenshot-term.png)
+
 ## Quick start
 
 ```bash
