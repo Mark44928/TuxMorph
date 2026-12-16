@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tuxmorph"
-version = "0.1.0"
-description = "Living ASCII Tux for your terminal whose mood reacts to load, RAM, battery, time and Linus Torvalds birthday. Stdlib only."
+version = "0.2.0"
+description = "Living ASCII Tux for your terminal whose mood reacts to load, RAM, battery, disk, network, time and Linus Torvalds birthday. Stdlib only."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"

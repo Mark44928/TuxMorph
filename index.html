@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TuxMorph — a living ASCII Tux in your terminal</title>
-<meta name="description" content="A living ASCII Tux whose mood reacts to load, RAM, battery, time and Linus Torvalds' birthday. Python stdlib only, zero dependencies.">
+<meta name="description" content="A living ASCII Tux whose mood reacts to load, RAM, battery, disk, network, time and Linus Torvalds' birthday. Python stdlib only, zero dependencies.">
 <meta name="author" content="Mark44928">
 <meta name="theme-color" content="#b45309">
 <link rel="canonical" href="https://mark44928.github.io/TuxMorph/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mark44928">
 <meta property="og:title" content="TuxMorph — a living ASCII Tux in your terminal">
-<meta property="og:description" content="A living ASCII Tux whose mood reacts to load, RAM, battery, time and Linus Torvalds' birthday. Python stdlib only, zero dependencies.">
+<meta property="og:description" content="A living ASCII Tux whose mood reacts to load, RAM, battery, disk, network, time and Linus Torvalds' birthday. Python stdlib only, zero dependencies.">
 <meta property="og:url" content="https://mark44928.github.io/TuxMorph/">
 <meta property="og:image" content="https://mark44928.github.io/TuxMorph/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="300">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TuxMorph — a living ASCII Tux in your terminal">
-<meta name="twitter:description" content="A living ASCII Tux whose mood reacts to load, RAM, battery, time and Linus Torvalds' birthday. Python stdlib only, zero dependencies.">
+<meta name="twitter:description" content="A living ASCII Tux whose mood reacts to load, RAM, battery, disk, network, time and Linus Torvalds' birthday. Python stdlib only, zero dependencies.">
 <meta name="twitter:image" content="https://mark44928.github.io/TuxMorph/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "TuxMorph", "url": "https://mark44928.github.io/TuxMorph/", "description": "A living ASCII Tux whose mood reacts to load, RAM, battery, time and Linus Torvalds' birthday. Python stdlib only, zero dependencies.", "author": {"@type": "Person", "name": "Mark44928", "url": "https://github.com/Mark44928"}, "license": "https://github.com/Mark44928/TuxMorph/blob/main/LICENSE", "programmingLanguage": "Python", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android, Linux"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "TuxMorph", "url": "https://mark44928.github.io/TuxMorph/", "description": "A living ASCII Tux whose mood reacts to load, RAM, battery, disk, network, time and Linus Torvalds' birthday. Python stdlib only, zero dependencies.", "author": {"@type": "Person", "name": "Mark44928", "url": "https://github.com/Mark44928"}, "license": "https://github.com/Mark44928/TuxMorph/blob/main/LICENSE", "programmingLanguage": "Python", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android, Linux"}</script>
 <style>
 :root{--bg:#f4f1ea;--card:#fffdf9;--fg:#1d1b16;--muted:#6b6558;--accent:#b45309;--line:#e7e1d5}
 *{box-sizing:border-box}
@@ -63,16 +63,19 @@ th{color:var(--fg);font-weight:600}
 /'\_   _/`\
 \___)=(___/</pre>
 
-<p>A living ASCII Tux in your terminal whose mood reacts to your machine (load, RAM, battery, time of day, and Linus Torvalds' birthday). Zero dependencies, Python standard library only. Works on Termux and Linux.</p>
+<p>A living ASCII Tux in your terminal whose mood reacts to your machine (load, RAM, battery, disk, network, time of day, and Linus Torvalds' birthday). Zero dependencies, Python standard library only. Works on Termux and Linux.</p>
 
 <p><a href="https://github.com/Mark44928/TuxMorph">Source</a> · <a href="https://mark44928.github.io/TuxMorph/docs/screenshot-cli.png">Screenshot</a></p>
 
 <hr>
 
 <h2>Quick start</h2>
-<pre>python3 tuxmorph.py            # live, updates every 2s
-python3 tuxmorph.py --once     # print once and exit
-python3 tuxmorph.py --no-color # no ANSI colors</pre>
+<pre>python3 tuxmorph.py                 # live, updates every 2s
+python3 tuxmorph.py --once          # print once and exit
+python3 tuxmorph.py --mood party    # force a mood (demo mode)
+python3 tuxmorph.py --interval 5    # live, updates every 5s
+python3 tuxmorph.py --log           # log mood changes to your state dir
+python3 tuxmorph.py --no-color      # no ANSI colors</pre>
 
 <h2>Moods</h2>
 <table>
@@ -81,11 +84,14 @@ python3 tuxmorph.py --no-color # no ANSI colors</pre>
   <tr><td>😴 sleepy</td><td>night time (22:00–06:00)</td></tr>
   <tr><td>😟 worried</td><td>battery ≤ 15%</td></tr>
   <tr><td>😰 stressed</td><td>load average &gt; 4.0</td></tr>
+  <tr><td>🫙 cramped</td><td>disk usage ≥ 92%</td></tr>
+  <tr><td>📴 offline</td><td>no network connectivity</td></tr>
   <tr><td>😊 happy</td><td>everything's fine</td></tr>
 </table>
+<p>Mood changes are debounced, so Tux doesn't flicker when a reading wobbles: a sensor mood must persist for two updates, and load uses hysteresis (stressed above 4.0, relaxed below 3.5). He blinks, swaps confetti, and cycles his z's while he waits.</p>
 
 <h2>Why</h2>
-<p>It's a tiny bit of life for an otherwise static prompt: a Tux that notices when your phone is dying or your build is melting the CPU, and pulls a face about it. No daemons, no config, no network.</p>
+<p>It's a tiny bit of life for an otherwise static prompt: a Tux that notices when your phone is dying, your disk is filling up, your build is melting the CPU, or you've lost the network — and pulls a face about it. No daemons, no config; the only outbound traffic is one silent 30-second-interval connectivity check.</p>
 
 <footer>MIT · Termux + Linux</footer>
 

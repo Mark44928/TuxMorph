@@ -1,6 +1,8 @@
 # TuxMorph
 __pycache__/
 *.pyc
+build/
+*.egg-info/
 .DS_Store
 Thumbs.db
 *.swp
