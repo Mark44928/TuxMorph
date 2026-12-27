@@ -1,5 +1,7 @@
 # TuxMorph
 
+> **Discontinued.** This project is archived and no longer maintained.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **A living ASCII Tux in your terminal whose mood reacts to load, RAM, battery, disk, network, time of day, and Linus Torvalds' birthday.**
