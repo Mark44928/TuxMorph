@@ -46,6 +46,11 @@ th,td{text-align:left;padding:.35rem .8rem;border-bottom:1px solid var(--line);f
 th{color:var(--fg);font-weight:600}
 @media(max-width:600px){body{margin:0;border-radius:0;padding:1.5rem}.tux{float:none;margin:0 0 1rem}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TuxMorph">
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </head>
 <body>
 
