@@ -69,7 +69,7 @@ Mood changes are **debounced**: a sensor-driven mood must persist for
 `--hold` consecutive updates (default 2) before Tux switches, and load
 uses hysteresis (enters *stressed* above 4.0, relaxes at or below 3.5), so he
 doesn't flicker when a reading wobbles. Calendar moods (party, sleepy)
-switch immediately — they're facts, not noisy sensors.
+switch immediately, because they're facts and not noisy sensors.
 
 He also animates: happy Tux blinks, party swaps confetti, sleepy cycles
 his z's.
@@ -77,7 +77,7 @@ his z's.
 ## Sensors
 
 Each frame Tux takes one reading of every sensor. Whatever can't be read
-is silently left out of the stats line — no stats, no mood change:
+is silently left out of the stats line, so there is no stat and no mood change:
 
 | Sensor | Source | Notes |
 |--------|--------|-------|
@@ -91,7 +91,7 @@ is silently left out of the stats line — no stats, no mood change:
 On Android, `/proc/loadavg`, `/sys` and friends are SELinux-blocked, so
 load/battery need `termux-api` (`pkg install termux-api`); everything
 else degrades gracefully. The network probe is the only outbound traffic
-Tux ever makes — one short TCP connection at most every 30 seconds.
+Tux ever makes: one short TCP connection, at most every 30 seconds.
 
 ## Mood history log
 
@@ -111,7 +111,7 @@ One self-contained Python file, standard library only. Sensors are read
 once per frame into a `Snapshot`; a pure `raw_mood()` function turns the
 snapshot plus the clock into a mood; a `MoodTracker` debounces it; a
 renderer draws the matching ASCII Tux with a stats line. Every piece is
-independently testable — see `tests/`.
+testable on its own; see `tests/`.
 
 ## Tests
 
@@ -122,11 +122,11 @@ python3 -m unittest discover -s tests -t . -v     # just the tests
 
 ## Related Mark44928 projects
 
-- [LinuBirth](https://github.com/Mark44928/LinuBirth) — countdown to Linus' birthday with drifting Tuxes
-- [SnakTUI](https://github.com/Mark44928/SnakTUI) — neon terminal Snake
-- [Solvamath](https://github.com/Mark44928/Solvamath) — terminal math puzzle game
-- [Greenit](https://github.com/Mark44928/Greenit) · [Bluney](https://github.com/Mark44928/Bluney) · [Yellen](https://github.com/Mark44928/Yellen) — theme families
-- [plusafetch](https://github.com/Mark44928/plusafetch) — fast C++23 system fetch
+- [LinuBirth](https://github.com/Mark44928/LinuBirth): countdown to Linus' birthday with drifting Tuxes
+- [SnakTUI](https://github.com/Mark44928/SnakTUI): neon terminal Snake
+- [Solvamath](https://github.com/Mark44928/Solvamath): terminal math puzzle game
+- [Greenit](https://github.com/Mark44928/Greenit) · [Bluney](https://github.com/Mark44928/Bluney) · [Yellen](https://github.com/Mark44928/Yellen): theme families
+- [plusafetch](https://github.com/Mark44928/plusafetch): fast C++23 system fetch
 - Full hub: [Mark44928](https://mark44928.github.io/Mark44928/)
 
 ## License
